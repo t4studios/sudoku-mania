@@ -1,0 +1,22 @@
+LICENSE - Sudoku Mania
+
+Copyright (c) 2025 T4Studio. All rights reserved.
+
+This license governs the use of the software "Sudoku Mania" (the "Software"), developed and owned solely by T4Studio.
+
+1. OWNERSHIP AND RIGHTS:
+   T4Studio, a small, single-made company, holds the complete and exclusive copyright and intellectual property rights to the Software, including all code, assets, graphics, and associated documentation.
+
+2. COMMERCIAL USE:
+   The Software, in whole or in part, is not licensed for any form of commercial use, distribution, redistribution, sale, or sub-licensing without express, written permission from T4Studio.
+
+3. MODIFICATION AND DISTRIBUTION:
+   You may not modify, reverse engineer, decompile, or create derivative works of the Software. You may not distribute copies of the Software, whether modified or unmodified.
+
+4. LIMITED PERSONAL USE:
+   T4Studio grants you a non-exclusive, non-transferable license to use the Software solely for your personal, non-commercial enjoyment and entertainment.
+
+5. WARRANTY DISCLAIMER:
+   The Software is provided "as is," without warranty of any kind, express or implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall T4Studio be liable for any claim, damages, or other liability, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the Software or the use or other dealings in the Software.
+
+Last Updated: October 17, 2025.

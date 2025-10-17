@@ -1,14 +1,157 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku Mania</title>
+    
+    <link rel="stylesheet" href="assets/web/css/style.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div id="loading-overlay" class="overlay active">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Sudoku Mania...</div>
+    </div>
+
+    <div id="home-screen-overlay" class="overlay active">
+        <div id="home-screen-card" class="ui-card">
+            <h1>Sudoku<br>Mania!</h1>
+            <button id="home-continue-btn" class="modern-action-btn hidden-content">Continue Game</button> 
+            <button id="home-new-game-btn" class="modern-action-btn">New Game</button>
+            <button id="home-settings-btn" class="modern-action-btn secondary-btn">Settings</button>
+        </div>
+    </div>
+    
+    <div id="settings-overlay" class="overlay">
+        <div id="settings-card" class="ui-card">
+            <h2>Settings</h2>
+            
+            <div class="setting-group">
+                <label for="music-toggle" class="setting-label">Music</label>
+                <input type="checkbox" id="music-toggle" class="custom-checkbox" checked>
+            </div>
+            
+            <div class="setting-group volume-group">
+                <label for="music-volume" class="setting-label">Music Volume</label>
+                <input type="range" id="music-volume" min="0" max="100" value="50">
+            </div>
+            
+            <hr>
+            
+            <div class="setting-group">
+                <label for="audio-fx-toggle" class="setting-label">Game Audio Effects</label>
+                <input type="checkbox" id="audio-fx-toggle" class="custom-checkbox" checked>
+            </div>
+            
+            <div class="setting-group volume-group">
+                <label for="audio-volume" class="setting-label">Game Audio Volume</label>
+                <input type="range" id="audio-volume" min="0" max="100" value="75">
+            </div>
+
+            <hr>
+            
+            <div class="setting-group">
+                <label for="ui-fx-toggle" class="setting-label">UI Effects</label>
+                <input type="checkbox" id="ui-fx-toggle" class="custom-checkbox" checked>
+            </div>
+            
+            <div class="setting-group volume-group">
+                <label for="ui-volume" class="setting-label">UI Volume</label>
+                <input type="range" id="ui-volume" min="0" max="100" value="75">
+            </div>
+            <hr>
+            
+            <button id="settings-close-btn" class="modern-action-btn secondary-btn">Close</button>
+        </div>
+    </div>
+
+    <div id="stage-end-overlay" class="overlay">
+        <div id="end-stage-card" class="end-stage-card ui-card">
+            <h2 id="end-stage-title">Stage Completed!</h2>
+            <div class="end-stats">
+                <div class="stat-line">Time: <span id="end-time">00:00</span></div>
+                <div class="stat-line">Score: <span id="end-score">0</span></div>
+            </div>
+            <div class="end-game-actions">
+                <button id="end-new-game-btn" class="modern-action-btn half-width-btn">New Game</button>
+                <button id="end-return-home-btn" class="modern-action-btn secondary-btn half-width-btn">Return to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="home-confirm-overlay" class="overlay">
+        <div id="home-confirm-card" class="ui-card">
+            <h2>Return to Home</h2>
+            <p>Do you want to Save your progress before returning to the Home Screen?</p>
+            <button id="confirm-save-home-btn" class="modern-action-btn">Save & Exit</button>
+            <button id="confirm-exit-home-btn" class="modern-action-btn secondary-btn">Exit Without Saving</button>
+            <button id="confirm-cancel-btn" class="modern-action-btn secondary-btn">Cancel</button>
+        </div>
+    </div>
+
+    <div id="new-game-confirm-overlay" class="overlay">
+        <div id="new-game-confirm-card" class="ui-card">
+            <h2>Start New Game?</h2>
+            <p>Your current progress will be lost. Are you sure you want to start a new game?</p>
+            <button id="confirm-new-game-btn" class="modern-action-btn error-btn">Start New Game</button>
+            <button id="new-game-cancel-btn" class="modern-action-btn secondary-btn">Cancel</button>
+        </div>
+    </div>
+
+    <main class="app-container hidden-content" id="app-container">
+        <section class="board-section" id="board-section">
+            
+            <div class="vertical-info-bar">
+                <div class="info-item circular-rect-stat">
+                    <div class="stat-label">Mistakes</div>
+                    <div id="mistakes-count" class="stat-value">0</div>
+                </div>
+                
+                <div class="info-item circular-rect-stat lives-stat-container">
+                    <div class="stat-label">Lives</div>
+                    <div id="lives-count" class="stat-value">3</div>
+                    <div id="lives-feedback-container" class="feedback-container"></div>
+                </div> 
+                
+                <div class="info-item circular-rect-stat">
+                    <div class="stat-label">Difficulty</div>
+                    <div id="difficulty-display" class="stat-value">Classic</div> 
+                </div>
+                
+                <div class="info-item circular-rect-stat timer-stat-container">
+                    <div class="stat-label">Time</div>
+                    <div id="timer" class="stat-value">00:00</div>
+                    
+                    <div class="score-container">
+                        <div class="info-item">Score: <span id="current-score" class="score-type">0</span></div>
+                        <div class="info-item">Best: <span id="best-score" class="best-score-type">0</span></div>
+                        <div id="score-feedback-container" class="feedback-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <canvas id="sudokuCanvas" width="450" height="450"></canvas>
+        </section>
+
+        <section class="controls-section">
+            <div id="game-action-buttons">
+                <button id="new-game-btn" class="cornered-action-button primary-btn-square">New Game</button>
+                <button id="game-settings-btn" class="cornered-action-button secondary-btn-square">Settings</button>
+                <button id="game-home-btn" class="cornered-action-button secondary-btn-square">Home</button>
+            </div>
+            
+            <div id="number-buttons-grid" class="number-grid">
+            </div>
+        </section>
+    </main>
+
+    <footer class="version-footer">
+        <p id="version-text">Powered by T4 STUDIO -- Version 1.0.0</p> 
+    </footer>
+
+    <script src="assets/web/js/board.js"></script>
+    <script src="assets/web/js/canvas.js"></script>
+    <script src="assets/web/js/audio.js"></script> 
+    <script src="assets/web/js/main.js"></script>
 </body>
 </html>
